@@ -1,4 +1,4 @@
-# Seamus Robertson — Front-End Portfolio
+# Seamus Robertson Front-End Portfolio
 
 A portfolio site for a remote React/TypeScript developer: a short introduction, a grid of projects, and a long-form case study for each one. The site is also a portfolio piece in its own right, so it is built to the standard it claims to demonstrate: WCAG 2.2 AA, tested, and themeable.
 
@@ -65,7 +65,7 @@ portfolio/src/
 - A small external script sets the theme before first paint, so there is no flash of the wrong theme and no CSP `unsafe-inline` is needed.
 - Each theme uses one accent color, and every theme has an `enabled` flag. A theme is switched on only after it passes contrast and axe checks. Glass is built but still switched off because it hasn't passed yet.
 
-**Hand-coded vs. agentic work is labeled.** Each project card carries a badge saying whether the project was hand-coded or built with AI assistance. I'd rather be upfront about how I work than leave a reviewer guessing.
+**Hand-coded vs. agentic work is labeled.** Each project card carries a badge saying whether the project was hand-coded or built with an agentic SDLC. 
 
 **No contact form.** Contact is links only (email, LinkedIn, GitHub), which means no backend and no spam surface. Resume access is always visible.
 
@@ -73,9 +73,6 @@ portfolio/src/
 
 **A launch gate for placeholders.** `npm run prelaunch` is a test that is meant to fail until the placeholder resume, headshot, and screenshots are replaced. It is excluded from normal test runs and CI so it can't block routine work.
 
-## Projects featured
-
-Hand-coded: Doing (vanilla JS task manager), Weathering Heights (React weather app), Void Onboarding Form (React, Leaflet, Resend). Built with AI assistance: SimpleSet, Shelby, No Guts No Glory. Scavenger Hunt and Scream Recorder are drafts and stay hidden until their case studies are complete.
 
 ## Process notes
 
