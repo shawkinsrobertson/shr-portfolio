@@ -1,0 +1,76 @@
+---
+slug: doing
+title: Doing
+tagline: A vanilla JS task manager
+description: A responsive task manager built with HTML, CSS, and vanilla JavaScript. Organize tasks into projects and lists, set due dates, add subtasks, and search and sort, with everything saved in local storage.
+agentic: false
+stack: [HTML, CSS, JavaScript]
+role: Solo Developer
+platform: Web
+status: v1 complete
+order: 40
+draft: false
+# TODO (PLAN S1.5): replace the placeholder image and its alt text with a real screenshot.
+# TODO: add a card thumbnail (required to publish) and links: { repo, live } with https URLs.
+image:
+  file: feature-01.png
+  alt: Placeholder image for the Doing case study (screenshot coming soon)
+  width: 3200
+  height: 1800
+---
+
+### What It Is
+
+Doing is a responsive task manager built with HTML, CSS, and vanilla JavaScript, with no framework, dependencies, or backend. Users organize tasks into projects and lists, set due dates, break work into subtasks, search and sort, and mark tasks complete. Task, list, and project data persist in browser local storage. It is my first hand-coded application, and I handled the planning, design, and build.
+
+### Features
+
+- Dedicated project and list creation
+- Due dates, with date filters
+- Subtasks
+- Search across projects, lists, and tasks
+- Sort A-Z or by due date, first to last
+- Mark tasks complete
+- Responsive layout for header, date filters, and sidebar
+
+{/* TODO: add a "Screens" section with key screenshots or a GIF (Figure component) once images exist. */}
+
+### Frontend Decisions
+
+<Decision>
+
+#### Separate storage for projects and lists
+
+The FreeCodeCamp workshop this started from used a single task form and one task list in localStorage. I stored projects and lists in their own arrays, which makes filtering, comparing, and batch actions on the tasks in a project or list simple. It also let me keep project- and list-specific data out of the task objects.
+
+</Decision>
+
+<Decision>
+
+#### Element factories for rendering
+
+Tasks render in several parent containers: the primary task view, projects, and lists. A few factory functions build the DOM elements for each rendering environment and task type. That removed repeated logic and made state changes between those containers easier to handle.
+
+</Decision>
+
+<Decision>
+
+#### Native controls, no backend
+
+I used semantic HTML and native form controls so common interactions work without custom code, and kept the app dependency-free with local storage in place of a backend. CSS breakpoints adapt the header, date filters, and sidebar for smaller screens.
+
+</Decision>
+
+### What I Learned
+
+Building an app that constantly re-renders specific parts of the DOM, without React, gave me a new appreciation for components and refreshed how they work under the hood.
+
+I also practiced keeping task and list state in sync with both the interface and local storage. I learned to test responsive behavior across viewport sizes and to account for how native controls vary between browsers.
+
+### What I Would Improve
+
+- Add automated tests for task creation, filtering, and sorting
+- Split the larger JavaScript file into smaller modules
+- Review keyboard and screen-reader interactions
+- Add sorting and search inside projects and lists
+- Add drag and drop to reorder tasks
