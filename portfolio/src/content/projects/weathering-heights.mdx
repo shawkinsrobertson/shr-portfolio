@@ -1,0 +1,70 @@
+---
+slug: weathering-heights
+title: Weathering Heights
+tagline: A responsive weather app
+description: A responsive weather app for searching locations and viewing current, hourly, and seven-day forecasts, built on Open-Meteo.
+agentic: false
+stack: [React, TypeScript, Vite, Open-Meteo]
+role: Solo Developer
+platform: Web
+order: 80
+draft: true
+# TODO: add a real screenshot, a card thumbnail, and links: { repo, live } with https URLs.
+image:
+  file: feature-03.png
+  alt: Placeholder image for the Weathering Heights case study (screenshot coming soon)
+  width: 3200
+  height: 1800
+---
+
+### What It Is
+
+A responsive weather app for searching locations and viewing current, hourly, and seven-day forecasts. It uses Open-Meteo for location and forecast data.
+
+### Features
+
+- Location search
+- Current conditions, hourly forecast, and seven-day forecast
+- Metric and imperial units, remembered between visits
+- Loading, error, empty, and selected-location states
+
+{/* TODO: add a "Screens" section with key screenshots or a GIF (Figure component) once images exist. */}
+
+### Frontend Decisions
+
+<Decision>
+
+#### Hooks and utilities for logic
+
+API and unit logic live in custom hooks and reusable utility functions, separate from the components.
+
+</Decision>
+
+<Decision>
+
+#### Unit preferences in localStorage
+
+Metric and imperial preferences persist across visits.
+
+</Decision>
+
+<Decision>
+
+#### Component-level CSS and weather icons
+
+A clear, responsive interface built with component-scoped CSS and weather icons.
+
+</Decision>
+
+### What I Learned
+
+- Modeling nested API data into consistent TypeScript structures
+- React state, effects, and custom hooks
+- Handling loading, error, empty, and selected-location states
+
+### What I Would Improve
+
+- Add automated tests for API hooks and unit conversions
+- Add request caching to avoid duplicate weather API calls
+- Improve loading states with skeletons and add stronger error handling
+- Improve keyboard navigation and screen reader support
