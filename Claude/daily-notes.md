@@ -2,6 +2,60 @@
 > One entry per working day, newest at the bottom. Each day has the same six sections: build, decisions, trade-offs, bugs, test-outputs, still-need. The last section is a to-do for the *current phase* (what is needed to keep going), not a history.
 > Related: `intent.md` (what and why), `SPEC.md` (design and requirements), `PLAN.md` (ordered work and status), `notes.md` (visual feedback backlog).
 
+# Current state (as of 2026-12-15)
+
+> Snapshot, rewritten each time it changes. Day-by-day history is below, newest at the bottom.
+
+**Branch:** `mdx-experiment` (last commit `50f5a53`). Uncommitted: the three new case studies and the Doing rename (below).
+
+**Live themes:** light, dark, opossum. Glass is built but disabled until the Figma revisit.
+
+**Projects**
+| Project | File | Status |
+|---|---|---|
+| Shelby | `shelby.mdx` | Published |
+| SimpleSet | `simpleset.mdx` | Published |
+| No Guts No Glory | `no-guts-no-glory.mdx` | Published |
+| Doing (was Do Shit) | `doing.mdx` | `draft: false` but hidden: no thumbnail, placeholder image. Slug changed `todo-app` -> `doing`, title "Doing" (supersedes D12) |
+| Void Onboarding Form | `void-onboarding.mdx` | Draft, new 2026-12-15. No thumbnail, screenshots, or links |
+| Weathering Heights | `weathering-heights.mdx` | Draft, new 2026-12-15. No thumbnail, screenshots, or links |
+| Scream Recorder, Scavenger Hunt | `.mdx` | Drafts, placeholder content and images |
+
+New case studies follow the section structure: What it is, Features, Screens, Frontend decisions, What I learned, What I would improve, Links. Source notes were in `~/Desktop/portfolio-project-files/`. **Screens is not written yet** (a TODO comment marks the spot in each file), and Links come from frontmatter `links: { repo, live }` (https only), not the body.
+
+**Tests:** last full run 2026-12-15: 6 content failures, all missing placeholder image files (Doing, Scavenger Hunt, Scream Recorder, Void, Weathering Heights) plus Doing failing "has at least one section when published" (no thumbnail). They clear once real images are in `src/content/projects/case-study-img/`. Lighthouse, screen reader and browser checks have not been run.
+
+## Outstanding to-dos
+
+**Content (blocks launch)**
+- [ ] Doing, Void Onboarding, Weathering Heights: real screenshots or GIF, a square card thumbnail, and alt text for each (thumbnail is required to publish).
+- [ ] Write the **Screens** section for the three new studies (`<Figure>`; `frame="browser"` for desktop shots).
+- [ ] Add `links: { repo, live }` (https URLs) to Doing, Void, Weathering Heights.
+- [ ] Confirm stack/role/platform guesses in the new frontmatter (Solo Developer, Web).
+- [ ] Doing: confirm the rename and whether it is "projects and lists" or only "lists" (the notes disagree).
+- [ ] Then set Void and Weathering Heights to `draft: false`, and set their `order` (currently 70 and 80).
+- [ ] Scream Recorder and Scavenger Hunt: supply content, or leave as drafts.
+- [ ] Place the extra screenshots in existing case studies (phone shots: border/shadow done; SimpleSet desktop: `<Figure frame="browser">`).
+- [ ] Resume PDF (`public/resume/seamus-robertson-resume.pdf`) is still a placeholder.
+- [ ] Headshot: confirm photo licence, crop square, strip EXIF (photographer copyright string), real alt text.
+
+**Images**
+- [ ] Resize `ngng-thumbnail.png` (6.3 MB), `simpleset-thumbnail.png` (300x400, needs square about 1200px), `headshot-opossum.png` (2.4 MB), `headshot-glass.png` (1.1 MB).
+- [ ] Fix frontmatter image dimensions that do not match files (SimpleSet/Shelby).
+- [ ] Thumbnail alt text: decide `alt=""` (decorative) or descriptive.
+- [ ] `src/assets/opossum-white.png` is untracked and unused; wire into the theme toggle or drop it.
+
+**Design and themes**
+- [ ] Browser pass on opossum and the mobile dropdown fix; decide whether row cards start at 768px instead of 601px.
+- [ ] Glass: revisit Figma (header border, dropdown surface), then set `enabled: true` in `theme.ts` and `theme-init.js`.
+
+**Phase 3 (after content)**
+- [ ] Self-hosted fonts, image optimization, SEO tags, headers and CSP, Lighthouse (95+), screen-reader check, CI/Cloudflare deploy check.
+- [ ] Decide what to do with the `mdx-experiment` branch (merge to `main`) once the content is ready.
+
+---
+
+
 # 2026-11-20
 
 Day 1. Started from "review INTENT.md and ask questions" and ended with Phase 0 and Phase 1 built, 262 tests passing, and PR #3 open. 29 commits, 95 files changed (+8,877 / -1,621).
