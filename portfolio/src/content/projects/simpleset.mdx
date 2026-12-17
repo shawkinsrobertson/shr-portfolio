@@ -5,7 +5,7 @@ tagline: Turning static workout plans into trackable goals
 description: Create your own or import an existing plan from a document, spreadsheet, PDF, or Google Drive, and simpleSet turns it into a day-by-day log with PRs, streaks, and progress tracking.
 agentic: true
 stack: [React, TypeScript, Supabase]
-role: Agentic SDLC
+role: Design, Testing, IA
 platform: Mobile and Desktop via PWA architecture
 order: 20
 draft: false
@@ -66,7 +66,11 @@ Enabled users to update major revisions to imported plans. Plans imported from D
 
 ### Build Process
 
-Agentic SDLC
+**A first foray into vibe coding:** I began this project in Replit prompting the intiial concept, structure, nouns, and actions of the application. I later migrated the project into a repo off the platform and continued with Claude Code.
+
+**Product Design and Testing:** My previous work in UX design gave me an eye for what behaviors and features were best practice. Each build session started with spinning up the current version of the app, testing a behavior, flow, or feature, and creating a set of user stories for Claude to work through, test, and report back on. 
+
+**Experimenting with backend configuration:** I eventually decided to restrict AI parsing of visual PDFs a paywalled feature that required an account. I decided to enforce a limit on OCR parsing calls and set up Supabase for auth with email/password and a postgres table to keep track of rate limits. 
 
 ### Known Bugs
 

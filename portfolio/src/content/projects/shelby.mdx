@@ -5,7 +5,7 @@ tagline: A modern diabetes assistant for MDI
 description: An AI-integrated treatment logger and prediction engine for type 1 diabetes designed for MDI users. Built on oref0, the open-source algorithm closed-loop pump systems already trust, modified for fixed basal injections.
 agentic: true
 stack: [react native, TypeScript, n8n, Claude API, Nightscout, XDrip+]
-role: Agentic SDLC
+role: Concept and spec, Design, Testing and QA
 platform: Cross-Platform mobile (React/Expo)
 status: Prototype/Proof of concept/Research and testing
 achievement: Top 100 at Kanz AI Hackathon July 2026
@@ -13,7 +13,7 @@ order: 10
 draft: false
 links: {
   repo: 'https://github.com/shawkinsrobertson/mdi-pump-assistant',
-  live: ''
+  live: 'https://shelby-diabetes.netlify.app/'
 }
 image:
   file: shelby-dashboard.png
@@ -87,9 +87,19 @@ This kind of oversimplification can lead to over/under suggestions with treatmen
 
 ### Build Process
 
-Product concept and UI design, review and testing. Built with Claude Code. This was a project for the Kanz AI Hackathon July 2026. Scored in the top 100 out of 3,500 project submissions.
+**Product concept and scope:** I decided on a tool that worked more as a tracker than a clinical device while still experimenting with a tested treatment suggestion algorithm and that could provide value to the user beyond a logbook and yet another dashboard for data they get elsewhere. I studied my own treatment applications for the safeties and guards they put in place: confirmation dialogues before treatments and data destruction, affordances for things in process, and warnings and calculation suspension when data was missing or incomplete and wrote these into the product spec.
+
+**Design:** Claude an I iterated a phased plan for building and I supplied design tokens, screens, and flows from Figma. This expedited the design-to-code process and gave us a single source of truth to speak from when making changes.
+
+**Review, testing, and judgement calls:** My on-device testing and review of the app surfaced several bugs. Two notable issues:
+- **Logbook**: Syncing treatments from Nightscout's REST API was initially capped at 200 entries. This meant that barely an entire day's treatments would be read and synced.  The fix that worked was an inclusive cursor-based backward pagination that looped calls of 200 rows each until it met a short page (< 200 rows). 
+
+- **CGM data and COB decay:** This one required looking closely at the vendor algorithm, which would surface a 'waiting on CGM data' message for COB during a gap in CGM readings > 45 minutes. The carb absorption calculations look at the last 45 minutes of trailing data and require 4 readings to compute a deviation and calculate carb decay. The 'waiting on CGM data' message is unclear for users and needed to be adjusted. 
+
+Testing and iteration were completed in real-time and on-device using live CGM data and my Nightscout instance. 
 
 ### What Is Next
 
 - Continued UI refinements: CGM graph scaling and contrast
 - Build out data export and future clinician sync/integration (perhaps Tidepool or own platform).
+- Expansion of a flexible treatment mode switcher from MDI to pump that calculates settings for basal rates and maintains treatment and sensitivity history across different treatment models.
