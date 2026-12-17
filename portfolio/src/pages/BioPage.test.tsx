@@ -32,14 +32,16 @@ describe('BioPage', () => {
 		expect(photo).toHaveAttribute('height', String(site.headshot.height));
 	});
 
+	// Opossum and glass are switched off, so these use dark as the themed example: the swap logic is what matters.
+	const themed: SiteData = { ...site, themeHeadshots: { dark: '/dark-portrait.png' } };
+
 	it.each([
 		['light', site.headshot.src],
-		['opossum', site.themeHeadshots?.opossum],
+		['dark', '/dark-portrait.png'],
 	])('shows the %s theme portrait', (theme, expected) => {
 		document.documentElement.dataset.theme = theme;
-		renderBio();
+		renderBio(themed);
 
-		expect(expected).toBeTruthy();
 		expect(screen.getByRole('img', { name: site.headshot.alt })).toHaveAttribute('src', expected);
 		delete document.documentElement.dataset.theme;
 	});
@@ -49,16 +51,16 @@ describe('BioPage', () => {
 		render(
 			<MemoryRouter>
 				<ThemeSwitcher />
-				<BioPage />
+				<BioPage data={themed} />
 			</MemoryRouter>,
 		);
 		const photo = () => screen.getByRole('img', { name: site.headshot.alt });
 		expect(photo()).toHaveAttribute('src', site.headshot.src);
 
 		await userEvent.click(screen.getByRole('button', { name: /theme/i }));
-		await userEvent.click(screen.getByRole('radio', { name: 'Opossum' }));
+		await userEvent.click(screen.getByRole('radio', { name: 'Dark' }));
 
-		await waitFor(() => expect(photo()).toHaveAttribute('src', site.themeHeadshots?.opossum));
+		await waitFor(() => expect(photo()).toHaveAttribute('src', '/dark-portrait.png'));
 		delete document.documentElement.dataset.theme;
 	});
 

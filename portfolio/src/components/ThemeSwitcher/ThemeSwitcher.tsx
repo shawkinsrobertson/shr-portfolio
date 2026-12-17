@@ -57,10 +57,11 @@ export function ThemeSwitcher() {
 				className="theme-switcher-button"
 				aria-expanded={open}
 				aria-controls={panelId}
+				title={`Theme: ${current?.label}`}
 				onClick={() => setOpen((value) => !value)}
 			>
-				<CurrentIcon />
-				<span>Theme: {current?.label}</span>
+				<span aria-hidden="true" className="theme-switcher-icon"><CurrentIcon /></span>
+				<span className="theme-switcher-label">Theme: {current?.label}</span>
 			</button>
 			<div id={panelId} className="theme-switcher-panel" hidden={!open}>
 				<div role="radiogroup" aria-label="Theme">

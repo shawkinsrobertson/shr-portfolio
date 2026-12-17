@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { defineConfig } from 'vitest/config';
+import { discovery } from './plugins/discovery.ts';
 
 // `npm run prelaunch` runs only src/prelaunch.test.ts, which is meant to fail until every placeholder is replaced.
 const prelaunch = process.env.PRELAUNCH === '1';
@@ -12,6 +13,7 @@ export default defineConfig({
     // Exposes each project's YAML frontmatter as a named `frontmatter` export.
     { enforce: 'pre', ...mdx({ remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter] }) },
     react(),
+    discovery(),
   ],
   test: {
     environment: 'jsdom',

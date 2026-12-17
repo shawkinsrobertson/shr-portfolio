@@ -100,8 +100,15 @@
 /* Phones: the list spans the full header width but floats over the page (anchored to the sticky header),
    so opening it never grows the header or pushes the page down. */
 @media (max-width: 640px) {
-    .nav-links {
-        width: 100%;
+    /* Links and the icon-only theme button share one line; the project list is anchored to the header, not here. */
+    .site-header nav {
+        flex-wrap: nowrap;
+        padding: 0 8px;
+    }
+
+    .nav-links > li > a,
+    .project-nav-button {
+        padding: 8px 10px;
     }
 
     .project-nav-item {

@@ -12,6 +12,8 @@ import {
     projectPath,
     type Project,
 } from '../lib/projects';
+import { usePageMeta } from '../lib/usePageMeta';
+import { profile } from '../data/profile';
 import { NotFoundPage } from './NotFoundPage';
 import './CaseStudyPage.css';
 
@@ -23,6 +25,11 @@ interface CaseStudyViewProps {
 }
 
 export function CaseStudyView({ project, Body, prev, next }: CaseStudyViewProps) {
+    usePageMeta({
+        title: `${project.title} case study | ${profile.name}`,
+        description: project.description,
+        path: projectPath(project.slug),
+    });
     const imageUrl = project.image && getProjectImageUrl(project.image.file);
     const facts = [
         ['Stack', project.stack.join(', ')],

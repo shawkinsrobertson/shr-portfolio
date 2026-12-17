@@ -82,6 +82,12 @@
 
 
 @media (max-width: 600px) {
+  .bio-page {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.5rem 16px;
+  }
+
   .bio-header {
     flex-direction: column;
     text-align: center;

@@ -2,10 +2,16 @@ import './bio.css'
 import { SafeLink } from '../components/mdx/SafeLink';
 import { useTheme } from '../lib/useTheme';
 import { httpsUrl, site, type SiteData } from '../data/site';
+import { usePageMeta } from '../lib/usePageMeta';
 
 
 export const BioPage = ({ data = site }: { data?: SiteData }) => {
     const { theme } = useTheme();
+    usePageMeta({
+        title: `Bio | ${data.name}`,
+        description: data.business,
+        path: '/bio',
+    });
     const substack = httpsUrl(data.substack);
     const headshotSrc = data.themeHeadshots?.[theme] ?? data.headshot.src;
 

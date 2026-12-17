@@ -1,5 +1,6 @@
 /* A medium gap between the hero and the projects. */
 #hero {
+    padding: 0 16px;
     margin-bottom: var(--space-section);
 }
 
@@ -8,7 +9,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    padding: 0 30px 32px;
+    padding: 0 16px 32px;
 }
 
 .case-study-cards {
@@ -19,4 +20,10 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+@media (min-width: 601px) {
+    #projects {
+        padding-inline: 30px;
+    }
 }

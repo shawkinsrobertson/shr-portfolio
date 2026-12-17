@@ -50,19 +50,18 @@ describe('ThemeSwitcher', () => {
 		await userEvent.click(trigger());
 
 		expect(trigger()).toHaveAttribute('aria-expanded', 'true');
-		expect(screen.getAllByRole('radio').map((r) => r.closest('label')?.textContent)).toEqual(['Light', 'Dark', 'Opossum']);
+		expect(screen.getAllByRole('radio').map((r) => r.closest('label')?.textContent)).toEqual(['Light', 'Dark']);
+		expect(screen.queryByRole('radio', { name: /opossum/i })).not.toBeInTheDocument();
 		expect(screen.queryByRole('radio', { name: /glass/i })).not.toBeInTheDocument();
 		expect(screen.getByRole('radio', { name: 'Dark' })).toBeChecked();
 	});
 
-	it('applies and remembers the opossum theme', async () => {
+	it('keeps an accessible name and tooltip on the button when the label is hidden on phones', () => {
 		document.documentElement.dataset.theme = 'dark';
 		render(<ThemeSwitcher />);
-		await userEvent.click(trigger());
-		await userEvent.click(screen.getByRole('radio', { name: 'Opossum' }));
 
-		expect(theme()).toBe('opossum');
-		expect(localStorage.getItem(STORAGE_KEY)).toBe('opossum');
+		expect(trigger()).toHaveAccessibleName('Theme: Dark');
+		expect(trigger()).toHaveAttribute('title', 'Theme: Dark');
 	});
 
 	it('applies, remembers, and relabels on the first selection', async () => {

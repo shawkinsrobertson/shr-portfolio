@@ -7,7 +7,7 @@
 }
 
 .name {
-    font-size: 3rem;
+    font-size: clamp(2rem, 9vw, 3rem);
     font-weight: 700;
     color: var(--text-h);
 }

@@ -72,6 +72,13 @@
 }
 
 @media screen and (max-width: 600px) {
+    /* Use the width a phone has: 80% leaves wide empty margins on a narrow screen. */
+    .longform-card {
+        max-width: 100%;
+        padding: 16px;
+        box-sizing: border-box;
+    }
+
     /* Facts above, image below, instead of two cramped columns on a phone. */
     .longform-callout {
         flex-direction: column;

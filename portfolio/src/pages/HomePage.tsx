@@ -1,12 +1,19 @@
 import { Hero } from '../components/Hero/Hero'
 import { ProjectCard } from '../components/ProjectCard/ProjectCard'
 import { getPublishedProjects, projectPath } from '../lib/projects'
+import { profile } from '../data/profile'
+import { usePageMeta } from '../lib/usePageMeta'
 import './HomePage.css'
 
 
 
 export function HomePage() {
     const projects = getPublishedProjects();
+    usePageMeta({
+        title: `${profile.name} | ${profile.title}`,
+        description: `${profile.name} is a Seattle-based front-end developer building accessible React and TypeScript apps, with a background in healthcare and UX design. Projects and case studies.`,
+        path: '/',
+    });
 
     return (
         <>

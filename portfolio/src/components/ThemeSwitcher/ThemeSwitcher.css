@@ -16,6 +16,30 @@
     cursor: pointer;
 }
 
+/* Phones: only the icon shows so the switcher stays on the nav line. The label is clipped, not removed,
+   so the button keeps its accessible name (the title attribute adds a tooltip for sighted mouse users). */
+@media (max-width: 640px) {
+    .theme-switcher-button {
+        justify-content: center;
+        min-width: 44px;
+        padding: 0;
+    }
+
+    .theme-switcher-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+.theme-switcher-icon {
+    display: inline-flex;
+}
+
 .theme-switcher-button:hover {
     background: var(--accent-bg);
 }

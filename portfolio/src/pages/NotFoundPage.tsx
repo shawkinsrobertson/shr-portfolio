@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
+import { usePageMeta } from '../lib/usePageMeta';
 
 export function NotFoundPage() {
+	usePageMeta({ title: 'Page not found | Seamus Robertson', description: 'That page does not exist or has not been published yet.' });
 	return (
 		<section className="not-found">
 			<meta name="robots" content="noindex" />
